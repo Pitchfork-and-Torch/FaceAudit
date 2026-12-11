@@ -5,11 +5,11 @@ Satirical face roast + shareable score cards. Pure frontend. Nothing leaves the 
 | Surface | URL |
 |---------|-----|
 | **Primary** | https://faceaudit.jonbailey.xyz/ |
-| Vercel mirror | https://faceaudit.vercel.app/ |
 | Pages mirror | https://faceaudit-jonbailey.pages.dev/ |
-| FaceAudit.grok.me | DNS reserved (Grok Build Mode "App not Found") - needs xAI verification |
+| Older copy | https://faceaudit.grok.me/ |
+| Author site | https://jonbailey.xyz/ |
 
-## Features (v4.2 Edge Density)
+## Features (v4.2.1 Edge Density)
 
 - Soft / Normal / Savage intensity
 - Story 9:16, square 1:1, feed 1.91:1 share cards (watermarked)
@@ -23,11 +23,14 @@ Satirical face roast + shareable score cards. Pure frontend. Nothing leaves the 
 
 ## Local
 
+From this folder:
+
 ```powershell
-cd $env:USERPROFILE\FaceAudit
 node tests/honesty.test.js
-# preview only if you start a server yourself (not from Grok TUI)
+python -m http.server 8080
 ```
+
+Open http://localhost:8080/ to preview. The test does not need a server.
 
 ## Deploy
 
@@ -45,3 +48,4 @@ Pure satire and entertainment. Not medical advice.
 - https://editbay.jonbailey.xyz/ (long-form media criticism)
 - https://jonbailey.xyz/bias-noticer/ (rhetoric highlighter)
 - https://veilscan.jonbailey.xyz/ (image mark presence)
+- https://jonbailey.xyz/ (author homepage)

@@ -25,5 +25,5 @@ try {
 Write-Host ""
 Write-Host "Pages:   https://$Project.pages.dev/"
 Write-Host "Custom:  https://faceaudit.jonbailey.xyz/  (if domain attached)"
-Write-Host "Target:  https://FaceAudit.grok.me/        (Vercel / Grok host)"
+Write-Host "Also:    https://faceaudit.grok.me/        (older hosted copy)"
 Write-Host "Source:  $Root"
