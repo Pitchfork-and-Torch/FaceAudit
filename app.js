@@ -1,7 +1,6 @@
 /**
- * Face Audit v4.1 The Calipers - share-first satirical face roast
- * Canonical: https://FaceAudit.grok.me/
- * Scores are PRNG satire. core.js owns crop geometry + honesty.
+ * Face Audit v4.2.1. Share-first satirical face roast.
+ * Scores are PRNG satire. core.js owns crop geometry and honesty.
  */
 (function () {
   "use strict";
@@ -9,7 +8,6 @@
   const Core = window.FaceAuditCore;
   if (!Core) throw new Error("FaceAuditCore missing");
 
-  // Live primary (Knock-owned). FaceAudit.grok.me is reserved by Grok Build Mode until xAI verifies.
   const SITE_URL = Core.SITE_URL;
   const SITE_HOST = Core.SITE_HOST;
   const CALIPER_KEY = Core.CALIPER_KEY;
@@ -282,6 +280,20 @@
     }, measure);
   }
 
+  function setDropzoneMode(hasImage) {
+    if (hasImage) {
+      dropzone.setAttribute("role", "group");
+      dropzone.setAttribute("aria-label", "Selected photo");
+      dropzone.removeAttribute("aria-describedby");
+      dropzone.tabIndex = -1;
+    } else {
+      dropzone.setAttribute("role", "button");
+      dropzone.setAttribute("aria-label", "Upload a face photo");
+      dropzone.setAttribute("aria-describedby", "drop-sub");
+      dropzone.tabIndex = 0;
+    }
+  }
+
   function setPreview(file) {
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     currentFile = file;
@@ -291,6 +303,7 @@
     dropzoneIdle.classList.add("hidden");
     previewWrap.classList.remove("hidden");
     dropzone.classList.add("has-image");
+    setDropzoneMode(true);
     auditBtn.disabled = false;
     faceWarn.classList.add("hidden");
     const gen = ++measureGen;
@@ -307,6 +320,7 @@
     dropzoneIdle.classList.remove("hidden");
     previewWrap.classList.add("hidden");
     dropzone.classList.remove("has-image");
+    setDropzoneMode(false);
     auditBtn.disabled = true;
     faceWarn.classList.add("hidden");
     fileInput.value = "";
@@ -1010,7 +1024,13 @@
   ["dragenter", "dragover"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add("dragover"); }));
   ["dragleave", "drop"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove("dragover"); }));
   dropzone.addEventListener("drop", (e) => acceptFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]));
-  clearBtn.addEventListener("click", (e) => { e.stopPropagation(); clearPreview(); });
+  clearBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    clearPreview();
+    // Clear hides the button that currently has focus. Move focus after that.
+    setTimeout(() => dropzone.focus(), 0);
+  });
 
   $("#intensity-seg").addEventListener("click", (e) => {
     const btn = e.target.closest(".seg-btn");

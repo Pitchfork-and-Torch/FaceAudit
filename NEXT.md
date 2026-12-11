@@ -12,6 +12,9 @@
 ## Done 2026-10-04
 - **4.2.0 Edge Density:** mean neighbor contrast on a 32x32 luma sample. Shown as pixels. Score stays file-hash PRNG. Calipers still store no photos.
 
+## Done 2026-12-10
+- **4.2.1:** The file picker can choose an existing photo on a phone. After a photo is selected, the drop zone is no longer a button wrapped around Clear. On a narrow screen the share bar no longer covers the footer.
+
 ## Next low-risk
 - Do not add more pixel cues unless asked.
 - EN only. ASCII dashes.

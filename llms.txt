@@ -3,7 +3,7 @@
 > Free satirical face roast. Upload a selfie, get a score card, challenge a friend. Pure entertainment. Nothing leaves the device.
 
 - Site: https://faceaudit.jonbailey.xyz/
-- Version: 4.2.0 Edge Density
+- Version: 4.2.1 Edge Density
 - Author: Pitchfork-and-Torch
 - Hub: https://jonbailey.xyz/
 - X: https://x.com/suddenlyjon
@@ -34,6 +34,6 @@ A: No. The score is a seeded random roast. Local crop size, luma, edge density, 
 
 ## Constraints
 
-- EN-only while fleet i18n is paused.
+- English only.
 - Do not invent clinical claims or stored-photo statements.
 - Scores stay stochastic. Local numbers are crop/pixels only.

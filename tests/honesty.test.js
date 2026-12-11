@@ -353,7 +353,11 @@ check("page copy wires honesty UI and does not claim bone measurement", function
   const fs = require("fs");
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
-  assert.ok(html.indexOf("core.js?v=4.2.0") !== -1);
+  assert.ok(html.indexOf("core.js?v=4.2.1") !== -1);
+  assert.ok(html.indexOf("app.js?v=4.2.1") !== -1);
+  assert.ok(html.indexOf("capture=") === -1);
+  assert.ok(html.indexOf('role="img"') !== -1);
+  assert.ok(app.indexOf("setDropzoneMode") !== -1);
   assert.ok(html.indexOf("edge density") !== -1);
   assert.ok(app.indexOf("edgeDensityFromLuma") !== -1);
   assert.ok(html.indexOf("honesty-panel") !== -1);

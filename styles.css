@@ -1689,3 +1689,10 @@ h1 {
     width: min(100%, 240px);
   }
 }
+
+/* Share dock is fixed below 640px. Keep the footer readable above it. */
+@media (max-width: 639px) {
+  body:has(#share-dock:not(.hidden)) {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
+}
