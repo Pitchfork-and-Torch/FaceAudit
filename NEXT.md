@@ -22,6 +22,10 @@
 - Delivery: `404.html` so unknown paths return a real 404. Font files cache for a year (immutable). CSS and JS still revalidate.
 - No CSP is set, so Cloudflare Web Analytics needs no allowance. If a CSP is added later, allow `static.cloudflareinsights.com` in `script-src` and `cloudflareinsights.com` in `connect-src`.
 
+## Done 2026-12-21
+- **4.2.2:** Same site as the polish pass, new asset URLs. The polish pass changed `styles.css` and `app.js` but kept `?v=4.2.1`, so edge caches could keep serving the old files next to the new page. The version bump changes every `?v=` URL.
+
 ## Next low-risk
+- Bump the version whenever a shipped CSS or JS file changes, so the `?v=` asset URLs change with it.
 - Do not add more pixel cues unless asked.
 - EN only. ASCII dashes.

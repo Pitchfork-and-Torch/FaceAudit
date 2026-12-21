@@ -1,5 +1,5 @@
 /**
- * Face Audit v4.2.1. Share-first satirical face roast.
+ * Face Audit v4.2.2. Share-first satirical face roast.
  * Scores are PRNG satire. core.js owns crop geometry and honesty.
  */
 (function () {

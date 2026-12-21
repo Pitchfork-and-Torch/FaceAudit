@@ -9,7 +9,7 @@ Satirical face roast + shareable score cards. Pure frontend. Nothing leaves the 
 | Older copy | https://faceaudit.grok.me/ |
 | Author site | https://jonbailey.xyz/ |
 
-## Features (v4.2.1 Edge Density)
+## Features (v4.2.2 Edge Density)
 
 - Soft / Normal / Savage intensity
 - Story 9:16, square 1:1, feed 1.91:1 share cards (watermarked)

@@ -3,7 +3,7 @@
 > Free satirical face roast. Upload a selfie, get a score card, challenge a friend. Pure entertainment. Nothing leaves the device.
 
 - Site: https://faceaudit.jonbailey.xyz/
-- Version: 4.2.1 Edge Density
+- Version: 4.2.2 Edge Density
 - Author: Pitchfork-and-Torch
 - Hub: https://jonbailey.xyz/
 - X: https://x.com/suddenlyjon
