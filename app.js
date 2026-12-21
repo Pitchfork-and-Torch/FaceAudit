@@ -29,6 +29,7 @@
   const resultsPanel = $("#results-panel");
   const sharedPanel = $("#shared-panel");
   const loadingText = $("#loading-text");
+  const loadingStatus = $("#loading-status");
   const loadBarFill = $("#load-bar-fill");
   const findingsEl = $("#findings");
   const potentialList = $("#potential-list");
@@ -232,6 +233,13 @@
   }
 
   const pick = (rng, arr) => arr[Math.floor(rng() * arr.length)];
+  const reducedMotion = typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  const scrollMode = () => (reducedMotion && reducedMotion.matches ? "auto" : "smooth");
+  // Move focus to a heading after a view swap so keyboard and screen reader users land on the new content.
+  function focusHeading(el) {
+    if (!el || typeof el.focus !== "function") return;
+    try { el.focus({ preventScroll: true }); } catch { el.focus(); }
+  }
   function shuffle(rng, arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -284,12 +292,11 @@
     if (hasImage) {
       dropzone.setAttribute("role", "group");
       dropzone.setAttribute("aria-label", "Selected photo");
-      dropzone.removeAttribute("aria-describedby");
       dropzone.tabIndex = -1;
     } else {
+      // No aria-label here: the button is named by its visible text.
       dropzone.setAttribute("role", "button");
-      dropzone.setAttribute("aria-label", "Upload a face photo");
-      dropzone.setAttribute("aria-describedby", "drop-sub");
+      dropzone.removeAttribute("aria-label");
       dropzone.tabIndex = 0;
     }
   }
@@ -463,7 +470,9 @@
     cameraVideo.srcObject = null;
     cameraModal.classList.add("hidden");
     document.body.style.overflow = "";
-    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    // The opener can be hidden by now (challenge view). Fall back to the capture heading.
+    if (lastFocus && typeof lastFocus.focus === "function" && lastFocus.offsetParent !== null) lastFocus.focus();
+    else focusHeading($("#capture-title"));
     lastFocus = null;
   }
 
@@ -524,6 +533,7 @@
     sharedPanel.classList.add("hidden");
     shareDock.classList.add("hidden");
     loadingPanel.classList.remove("hidden");
+    if (loadingStatus) loadingStatus.textContent = "Audit in progress.";
     loadBarFill.style.width = "8%";
     let i = 0, progress = 8;
     loadingText.textContent = LOADING_LINES[0];
@@ -598,13 +608,19 @@
     });
 
     loadingPanel.classList.add("hidden");
+    if (loadingStatus) loadingStatus.textContent = "";
     loadBarFill.style.width = "100%";
     resultsPanel.classList.remove("hidden");
     shareDock.classList.remove("hidden");
     shareStatus.textContent = "";
+    shareCanvas.setAttribute(
+      "aria-label",
+      `Share card preview: score ${audit.score.toFixed(1)} out of 10, ${audit.archetype.title}, ${audit.verdict.title}`
+    );
     setFormat(cardFormat);
     syncPinBtn();
-    resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    resultsPanel.scrollIntoView({ behavior: scrollMode(), block: "start" });
+    focusHeading($("#results-title"));
   }
 
   function roundRect(ctx, x, y, w, h, r) {
@@ -835,7 +851,7 @@
           '<button type="button" class="label" data-open="' + escapeHtml(p.hash || "") + '" aria-label="Open pinned roast ' + escapeHtml(label) + ', score ' + Number(p.score).toFixed(1) + '">' +
           escapeHtml(label) +
           "</button>" +
-          '<button type="button" class="drop" data-drop="' + escapeHtml(p.id) + '" aria-label="Remove pin ' + escapeHtml(label) + '">x</button>' +
+          '<button type="button" class="drop" data-drop="' + escapeHtml(p.id) + '" aria-label="Remove pin ' + escapeHtml(label) + '">&times;</button>' +
           "</div>"
         );
       })
@@ -845,8 +861,8 @@
         const h = btn.getAttribute("data-open");
         if (!h) return;
         location.hash = "r=" + h;
-        tryLoadSharedFromHash();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (tryLoadSharedFromHash()) focusHeading($("#shared-title"));
+        window.scrollTo({ top: 0, behavior: scrollMode() });
       });
     });
     el.querySelectorAll("[data-drop]").forEach((btn) => {
@@ -993,6 +1009,7 @@
     } catch (err) {
       clearInterval(interval);
       loadingPanel.classList.add("hidden");
+      if (loadingStatus) loadingStatus.textContent = "";
       uploadPanel.classList.remove("hidden");
       faceWarnText.textContent = "Audit crashed. Try another image.";
       faceWarn.classList.remove("hidden");
@@ -1005,8 +1022,9 @@
     sharedPanel.classList.add("hidden");
     uploadPanel.classList.remove("hidden");
     history.replaceState(null, "", location.pathname + location.search);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: scrollMode() });
     if (openCam) openCamera();
+    else focusHeading($("#capture-title"));
   }
 
   // events
@@ -1056,7 +1074,8 @@
     seedBase = 0;
     challengeTarget = null;
     history.replaceState(null, "", location.pathname + location.search);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: scrollMode() });
+    focusHeading($("#capture-title"));
   });
 
   $("#share-native-btn").addEventListener("click", shareNative);

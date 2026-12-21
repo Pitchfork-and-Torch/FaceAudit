@@ -15,6 +15,13 @@
 ## Done 2026-12-10
 - **4.2.1:** The file picker can choose an existing photo on a phone. After a photo is selected, the drop zone is no longer a button wrapped around Clear. On a narrow screen the share bar no longer covers the footer.
 
+## Done 2026-12-20 (polish pass, still 4.2.1)
+- Layout: one container width for header, panels, FAQ, and footer. FAQ moved inside `main`. Steppers are ordered lists. Share actions no longer leave an orphan button.
+- Accessibility: skip link first in the tab order, one focus ring for every control, focus lands on the new heading after each view change, drop zone is named by its visible text, muted text and the visit counter pass AA contrast, reduced motion turns off the scan sweep and smooth scrolling.
+- Metadata: favicon (ico + svg), real 180px touch icon, web manifest, `WebSite` JSON-LD node. Canonical, Open Graph, and Twitter tags unchanged.
+- Delivery: `404.html` so unknown paths return a real 404. Font files cache for a year (immutable). CSS and JS still revalidate.
+- No CSP is set, so Cloudflare Web Analytics needs no allowance. If a CSP is added later, allow `static.cloudflareinsights.com` in `script-src` and `cloudflareinsights.com` in `connect-src`.
+
 ## Next low-risk
 - Do not add more pixel cues unless asked.
 - EN only. ASCII dashes.
